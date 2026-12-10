@@ -1,0 +1,19 @@
+import Link from "next/link";
+
+// Links are added here as each public page is built.
+export default function SiteHeader() {
+  return (
+    <header className="site-header">
+      <Link href="/" className="site-header__brand">
+        Campus Equipment Depot
+      </Link>
+      <nav aria-label="Main">
+        <ul className="site-header__nav">
+          <li>
+            <Link href="/equipment">Equipment</Link>
+          </li>
+        </ul>
+      </nav>
+    </header>
+  );
+}
