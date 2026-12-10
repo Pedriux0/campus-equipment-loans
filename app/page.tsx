@@ -13,6 +13,7 @@ export default function Home() {
           Request equipment
         </Link>
         <Link href="/equipment">See what you can borrow</Link>
+        <Link href="/status">Check a request</Link>
       </p>
     </main>
   );

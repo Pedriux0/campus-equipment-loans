@@ -119,3 +119,21 @@ What I changed, fixed, or verified: React 19 resets a form after its action runs
   to a staff member that the tracking code is easy to read out; look at
   the new row in data/loans.db , Test rows were deleted from the DB afterwards
 
+📝 AI LOG REQUIRED BEFORE MILESTONE 6
+Add this to ai_log.txt and save:
+
+=== Milestone 5: Public status lookup ===
+Tool: Claude Code
+What I asked / input given: "done lets continue and open the localhost to
+  test" (CLAUDE.md Milestone 5 spec; procedure doc's known limitation:
+  "status can currently only be confirmed by contacting the Equipment
+  Coordinator directly")
+What the AI produced: app/status/[code]/page.tsx (generateStaticParams,
+  dynamicParams, revalidate 60), not-found.tsx, app/status/page.tsx +
+  StatusLookupForm + lookupStatus server action, lib/tracking.ts (shared
+  code format), StatusTimeline component, getPublicStatus /
+  getRecentTrackingCodes queries, nav links, status styles; started the dev
+  server and opened it in the browser
+What I changed, fixed, or verified: look up a code in lowercase; open LN-J4ZC6P and LN-R8VP3D denied with a
+  reason send a new request and open its status link confirm no name/email appears on the page
+  SSG via generateStaticParams, 12 codes prerendered

@@ -390,3 +390,164 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Status lookup + status page ---------- */
+.lookup__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.lookup__row input {
+  flex: 1 1 14rem;
+  width: auto;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.status__code {
+  margin: 0 0 var(--space-1);
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+  color: var(--gaffer);
+  user-select: all;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+  max-width: 44rem;
+}
+
+.facts div {
+  padding: var(--space-3);
+  background: var(--surface);
+  box-shadow: inset 6px 0 0 var(--tape);
+}
+
+.facts dt {
+  font-size: 0.9rem;
+  color: var(--gaffer);
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.notice {
+  max-width: 44rem;
+  margin: var(--space-4) 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border-left: 6px solid var(--ink);
+}
+
+.notice p {
+  margin: 0;
+}
+
+.notice__title {
+  font-weight: 700;
+  margin-bottom: var(--space-1) !important;
+}
+
+.notice--stop {
+  border-left-color: var(--stop);
+  color: var(--stop);
+  font-weight: 700;
+}
+
+.section-title {
+  margin-top: var(--space-5);
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+/* Numbered lifecycle: this really is a sequence, so the numbers carry meaning. */
+.timeline {
+  counter-reset: step;
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  max-width: 44rem;
+}
+
+.timeline__step {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  column-gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  position: relative;
+}
+
+.timeline__step::before {
+  content: counter(step);
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  background: var(--paper);
+}
+
+/* Line joining the circles */
+.timeline__step:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(1.125rem - 1px);
+  top: 2.25rem;
+  bottom: 0;
+  width: 2px;
+  background: var(--rule);
+}
+
+.timeline__label {
+  font-weight: 700;
+  align-self: center;
+}
+
+.timeline__detail {
+  font-size: 0.9rem;
+  color: var(--gaffer);
+}
+
+.timeline__step--done::before {
+  content: "✓";
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.timeline__step--current::before {
+  background: var(--tape);
+}
+
+.timeline__step--todo {
+  color: var(--gaffer);
+}
+
+.timeline__step--todo::before {
+  border-style: dashed;
+  border-color: var(--gaffer);
+}
+
+.timeline__step--stopped::before {
+  content: "✕";
+  background: var(--stop);
+  border-color: var(--stop);
+  color: var(--surface);
+}
+
+.timeline__step--stopped .timeline__label {
+  color: var(--stop);
+}

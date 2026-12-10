@@ -81,7 +81,8 @@ export type NewLoanRequest = Pick<
 /** What the public status page may show: no email or internal notes. */
 export type PublicLoanStatus = Pick<
   LoanRequest,
-  "trackingCode" | "equipmentName" | "quantity" | "startDate" | "endDate" | "status" | "decisionNote" | "createdAt"
+  | "trackingCode" | "equipmentName" | "quantity" | "startDate" | "endDate" | "status" | "decisionNote"
+  | "createdAt" | "decidedAt" | "pickedUpAt" | "returnedAt"
 >;
 
 /** The single-row app settings table. */

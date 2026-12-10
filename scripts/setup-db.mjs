@@ -141,7 +141,7 @@ const requests = [
   { code: "LN-R8VP3D", name: "Ravi Patel", email: "ravi.patel@mohawkcollege.ca", dept: "Engineering Technology", item: "Laptop Cart", qty: 2,
     purpose: "New hire onboarding week", start: "2026-01-19", end: "2026-01-23", status: "denied", created: "2026-01-16T14:00:00.000Z",
     decidedAt: "2026-01-16T17:00:00.000Z", decisionNote: "All laptop carts are already out that week." },
-  { code: "LN-D2FW6L", name: "Delphine Fontaine", email: "delphine.fontaine@mohawkcollege.ca", dept: "Liberal Arts", item: "Whiteboard on Wheels", qty: 1,
+  { code: "LN-D2FW6K", name: "Delphine Fontaine", email: "delphine.fontaine@mohawkcollege.ca", dept: "Liberal Arts", item: "Whiteboard on Wheels", qty: 1,
     purpose: "Workshop series pt 1", start: "2026-02-09", end: "2026-02-13", status: "returned", created: "2026-02-06T14:00:00.000Z",
     decidedAt: "2026-02-06T16:00:00.000Z", pickedUpAt: "2026-02-09T13:00:00.000Z", returnedAt: "2026-02-16T14:00:00.000Z",
     depotNote: "3 days late, reminder email sent twice." },
@@ -151,7 +151,7 @@ const requests = [
   { code: "LN-K7NV4B", name: "Katarina Novak", email: "katarina.novak@mohawkcollege.ca", dept: "Business", item: "Wireless Microphone Set", qty: 1,
     purpose: "Panel discussion", start: day(3), end: day(3), status: "pending", created: ts(-1) },
   // Pending, no conflict (recurring guest lecture from the sheet).
-  { code: "LN-T3GL8X", name: "Tunde Okafor", email: "tunde.okafor@mohawkcollege.ca", dept: "Business", item: "HDMI Projector", qty: 1,
+  { code: "LN-T3GH8X", name: "Tunde Okafor", email: "tunde.okafor@mohawkcollege.ca", dept: "Business", item: "HDMI Projector", qty: 1,
     purpose: "Third guest lecture", start: day(5), end: day(5), status: "pending", created: ts(-1) },
   // Approved, PA speaker (only 1 unit) booked day +3 to +4 ...
   { code: "LN-A6BW9C", name: "Amara Beaulieu", email: "amara.beaulieu@mohawkcollege.ca", dept: "Student Services", item: "Portable PA Speaker", qty: 1,
@@ -160,10 +160,10 @@ const requests = [
   { code: "LN-J5WH2K", name: "Jordan Whitmore", email: "jordan.whitmore@mohawkcollege.ca", dept: "Athletics", item: "Portable PA Speaker", qty: 1,
     purpose: "Recruiting open house", start: day(4), end: day(4), status: "pending", created: ts(-1) },
   // Pending LONG loan (14 days > 7-day soft limit): flagged, Coordinator decides.
-  { code: "LN-S8LQ5N", name: "Sofia Lindqvist", email: "sofia.lindqvist@mohawkcollege.ca", dept: "Nursing", item: "Tripod + DSLR Camera Kit", qty: 1,
+  { code: "LN-S8HQ5N", name: "Sofia Lindqvist", email: "sofia.lindqvist@mohawkcollege.ca", dept: "Nursing", item: "Tripod + DSLR Camera Kit", qty: 1,
     purpose: "Recording skills demo for accreditation", start: day(2), end: day(16), status: "pending", created: ts(-2) },
   // Approved, waiting for Depot pickup.
-  { code: "LN-R2LC7T", name: "Ravi Patel", email: "ravi.patel@mohawkcollege.ca", dept: "Engineering Technology", item: "Laptop Cart", qty: 1,
+  { code: "LN-R2KC7T", name: "Ravi Patel", email: "ravi.patel@mohawkcollege.ca", dept: "Engineering Technology", item: "Laptop Cart", qty: 1,
     purpose: "New hire onboarding week 2", start: day(1), end: day(5), status: "approved", created: ts(-5), decidedAt: ts(-4),
     decisionNote: "Approved. Please return the cart fully charged." },
   // Picked up, not due yet.
@@ -173,6 +173,12 @@ const requests = [
   { code: "LN-J4ZC6P", name: "Jordan Whitmore", email: "jordan.whitmore@mohawkcollege.ca", dept: "Athletics", item: "Zoom Conference Kit", qty: 1,
     purpose: "Recruiting call with transfer student", start: day(-5), end: day(-2), status: "picked_up", created: ts(-7), decidedAt: ts(-6), pickedUpAt: ts(-5) },
 ];
+
+// Seed codes must follow the same rule as real ones (lib/tracking.ts): no 0, O, 1, I or L.
+const CODE_PATTERN = /^LN-[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{6}$/;
+for (const r of requests) {
+  if (!CODE_PATTERN.test(r.code)) throw new Error(`Seed tracking code ${r.code} breaks the code format`);
+}
 
 const insertRequest = db.prepare(`
   INSERT OR IGNORE INTO loan_requests

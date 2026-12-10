@@ -15,6 +15,9 @@ export default function SiteHeader() {
           <li>
             <Link href="/request">Request equipment</Link>
           </li>
+          <li>
+            <Link href="/status">Check a request</Link>
+          </li>
         </ul>
       </nav>
     </header>

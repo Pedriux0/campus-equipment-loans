@@ -36,7 +36,7 @@ export async function submitRequest(_prev: SubmitState, formData: FormData): Pro
   // On-demand revalidation: refresh pages built from request data now,
   // instead of waiting for their time-based revalidation.
   revalidatePath("/coordinator"); // the Coordinator's queue (Milestone 6)
-  revalidatePath("/status/[code]", "page"); // public status pages (Milestone 5)
+  revalidatePath(`/status/${trackingCode}`); // its public status page
 
   return { status: "success", trackingCode };
 }

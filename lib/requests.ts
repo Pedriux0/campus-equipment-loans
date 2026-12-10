@@ -2,10 +2,8 @@
 import "server-only";
 import { randomInt } from "node:crypto";
 import { db } from "@/lib/db";
-import type { NewLoanRequest } from "@/lib/types";
-
-// No 0/O or 1/I/L, so a code read aloud or copied by hand can't be mistyped.
-const CODE_ALPHABET = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+import { CODE_ALPHABET } from "@/lib/tracking";
+import type { NewLoanRequest, PublicLoanStatus } from "@/lib/types";
 
 /**
  * A random public tracking code like "LN-7K3QX9".
@@ -38,4 +36,43 @@ export function createRequest(req: NewLoanRequest): string {
     }
   }
   throw new Error("Could not generate a unique tracking code.");
+}
+
+/**
+ * What the public status page may show for one request, or null if the code
+ * doesn't exist. Deliberately leaves out the requester's name, email and
+ * internal notes: anyone with the code can see this page.
+ */
+export function getPublicStatus(trackingCode: string): PublicLoanStatus | null {
+  const row = db
+    .prepare(
+      `SELECT r.tracking_code, e.name AS equipment_name, r.quantity, r.start_date, r.end_date, r.status,
+              r.decision_note, r.created_at, r.decided_at, r.picked_up_at, r.returned_at
+         FROM loan_requests r
+         JOIN equipment e ON e.id = r.equipment_id
+        WHERE r.tracking_code = ?`
+    )
+    .get(trackingCode) as Record<string, string | number | null> | undefined;
+  if (!row) return null;
+  return {
+    trackingCode: row.tracking_code as string,
+    equipmentName: row.equipment_name as string,
+    quantity: row.quantity as number,
+    startDate: row.start_date as string,
+    endDate: row.end_date as string,
+    status: row.status as PublicLoanStatus["status"],
+    decisionNote: row.decision_note as string | null,
+    createdAt: row.created_at as string,
+    decidedAt: row.decided_at as string | null,
+    pickedUpAt: row.picked_up_at as string | null,
+    returnedAt: row.returned_at as string | null,
+  };
+}
+
+/** Tracking codes of the most recent requests, for generateStaticParams. */
+export function getRecentTrackingCodes(limit: number): string[] {
+  const rows = db
+    .prepare("SELECT tracking_code FROM loan_requests ORDER BY created_at DESC, id DESC LIMIT ?")
+    .all(limit) as { tracking_code: string }[];
+  return rows.map((r) => r.tracking_code);
 }
