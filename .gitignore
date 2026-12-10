@@ -1,0 +1,46 @@
+# Secrets — must never reach git history (the .git folder is submitted)
+.env
+.env*
+!.env.example
+*.pem
+
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+/build
+/coverage
+.vercel
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Local database (recreate with: npm run setup-db)
+*.sqlite
+*.sqlite-journal
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Local hook state (prompt_log.jsonl IS committed as evidence)
+.claude/ai-log-state.json
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Design tool working files
+.taste-skill/
+
+# Project AI rules are an AI input — commit them (overrides ~/.gitignore_global)
+!CLAUDE.md

@@ -1,0 +1,102 @@
+📝 AI LOG REQUIRED BEFORE MILESTONE 1
+Add this to ai_log.txt and save:
+
+=== Milestone 0: Planning and AI rules setup ===
+Tool: Claude Code
+What I asked / input given: "we are gonna use the same hooks and rules for ai
+  that i made in this repo https://github.com/Pedriux0/rolling-die-inventory for
+  the project 2" + the full Project #2 assignment text pasted in.
+What the AI produced: .claude/hooks/ai-log-gate.cjs, .claude/settings.json,
+  .githooks/pre-commit, CLAUDE.md rewritten for Next.js/SQLite/Auth.js with
+  11 milestones, .gitignore; git init + core.hooksPath .githooks
+What I changed, fixed, or verified: During the first setup for the project
+    I have decided to use the same harness and hooks of the proejct 1 with the same methodology 
+    of working spaces refactoring the necessities of the project 2 from the project 1
+
+📝 AI LOG REQUIRED BEFORE MILESTONE 2
+Add this to ai_log.txt and save:
+
+=== Milestone 1: Scaffold ===
+Tool: Claude Code
+What I asked / input given: "lets continue with milestone 1" (CLAUDE.md
+  Milestone 1 definition as the spec)
+What the AI produced: Next.js 16.5.1 + TypeScript App Router project
+  (create-next-app run in a temp folder, files moved in), next.config.ts with
+  cacheComponents off, merged .gitignore, .env.example, README stub, plain
+  landing page, layout title, eslint ignore for .claude/, CLAUDE.md note
+  about Next 16
+What I changed, fixed, or verified: the 1 Scaffold of the project will be the initiation of the project
+  tech stack of next and generating the first files checking the .env and creating the hooks
+  also implementing the npm commands such as build, dev adn lint 
+
+📝 AI LOG REQUIRED BEFORE MILESTONE 3
+Add this to ai_log.txt and save:
+
+=== Milestone 2: Interpret source docs + database ===
+Tool: Claude Code
+What I asked / input given: "done lets continue" (start Milestone 2).
+  Input files: docs/equipment_loan_tracker.xlsx,
+  docs/how_equipment_loans_currently_work.docx, CLAUDE.md. Answered 3 design
+  questions: quantity model -> units owned + requested quantity; loan length
+  -> hard max 30 days + "long loan" flag over 7; email -> any valid email
+  (I picked this over the AI's recommendation of @mohawkcollege.ca only)
+What the AI produced: written reading of both documents (quoted columns and
+  sentences), proposed data model; lib/types.ts (LoanRequest + derived
+  NewLoanRequest/PublicLoanStatus, statuses, departments, LOAN_RULES),
+  lib/db.ts (server-only connection), scripts/setup-db.mjs (schema with CHECK
+  constraints, seed: 2 accounts, 8 items, 12 requests), npm run setup-db,
+  README test accounts, final data model in CLAUDE.md
+What I changed, fixed, or verified: The sheet's Status column mixed the decision where the item physically is
+  and lateness and contradicted the Picked Up?/Returned? columns to one status with 5 values overdue/late worked out from the dates
+
+📝 AI LOG REQUIRED BEFORE MILESTONE 4
+Add this to ai_log.txt and save:
+
+=== Milestone 3: Public equipment catalog ===
+Tool: Claude Code
+What I asked / input given: "lets continue, lets use linear for tracking
+  progress and creating this project in a private and obsidian including
+  following the rules of the others inside the vault include icons and
+  colors". Answered: move the hub to 01-Projects + add it to the Canvas map;
+  use the installed skills (frontend-design, accessibility-review) instead of
+  the missing design-taste-frontend/impeccable/break-ui/Playwright.
+  Input files: CLAUDE.md, the vault's CLAUDE.md
+What the AI produced: Linear project P-JP-15 + 15 issues; Obsidian hub +
+  Canvas node; app/equipment/page.tsx (ISR, revalidate 60), lib/equipment.ts
+  (availability query), components UnitPips + EquipmentLabel (typed props) +
+  SiteHeader, new layout/fonts/globals.css, landing page, skip link
+What I changed, fixed, or verified: <JUAN WRITES THIS — suggested things to
+  check: run npm run build and find "/equipment ... 1m" in the output; open
+  /equipment and compare the squares with the seed data; tab through the page
+  and look at the focus ring; paste the CSS lines into vault-style.css>
+
+Facts to help you write it:
+- Next 16 build output proves the requirement: /equipment = Static, Revalidate 1m
+- ISR test: changed a booking -> old page served -> regenerated ~36 s later
+- My first ISR test was wrong: the grep matched the tripod's "1 of 2" instead
+  of the laptop cart's, so it passed instantly -> rewritten with a parser
+- Accessibility review, 4 fixes: focus ring 1.55:1 -> two-tone ring;
+  ids with spaces ("Projection & Display") broke aria-labelledby -> slugs;
+  pips read twice -> aria-hidden; no skip link -> added
+- The design skills in CLAUDE.md aren't installed on this Mac -> used
+  frontend-design + accessibility-review instead (your choice)
+- The vault rules stopped me from editing .obsidian/ -> you paste the CSS
+
+📝 AI LOG REQUIRED BEFORE MILESTONE 4
+Add this to ai_log.txt and save:
+
+=== Milestone 3: Public equipment catalog ===
+Tool: Claude Code
+What I asked / input given: "lets continue, lets use linear for tracking
+  progress and creating this project in a private and obsidian including
+  following the rules of the others inside the vault include icons and
+  colors". Answered: move the hub to 01-Projects + add it to the Canvas map;
+  use the installed skills (frontend-design, accessibility-review) instead of
+  the missing design-taste-frontend/impeccable/break-ui/Playwright.
+  Input files: CLAUDE.md, the vault's CLAUDE.md
+What the AI produced: Linear project P-JP-15 + 15 issues; Obsidian hub +
+  Canvas node; app/equipment/page.tsx (ISR, revalidate 60), lib/equipment.ts
+  (availability query), components UnitPips + EquipmentLabel (typed props) +
+  SiteHeader, new layout/fonts/globals.css, landing page, skip link
+What I changed, fixed, or verified: Next 16 build output proves the requirement: /equipment = Static, Revalidate 1m
+    Accessibility review, 4 fixes: focus ring 1.55:1
