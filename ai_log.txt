@@ -137,3 +137,20 @@ What the AI produced: app/status/[code]/page.tsx (generateStaticParams,
 What I changed, fixed, or verified: look up a code in lowercase; open LN-J4ZC6P and LN-R8VP3D denied with a
   reason send a new request and open its status link confirm no name/email appears on the page
   SSG via generateStaticParams, 12 codes prerendered
+
+📝 AI LOG REQUIRED BEFORE MILESTONE 7
+Add this to ai_log.txt and save:
+
+=== Milestone 6: Coordinator area ===
+Tool: Claude Code
+What I asked / input given: "done lets continue with milestone 6" (CLAUDE.md
+  spec; assignment rule that approve/deny must be a deliberate Coordinator
+  action; procedure doc "Denied, with a brief reason noted"; sheet rows on
+  long loans and "waiting to hear back from Denise")
+What the AI produced: app/coordinator/page.tsx (dynamic queue + recent
+  decisions), QueueCard + DecisionForm components (typed props), decide
+  server action (validation, pending-only update, revalidatePath),
+  queue/conflict/decision queries in lib/requests.ts, lib/staff.ts
+  (requireStaff placeholder until M9), lib/format.ts, staff styles
+What I changed, fixed, or verified:  Design decision: flags only inform; the buttons are the only way a status
+  changes; "Approve anyway" when there's a conflict

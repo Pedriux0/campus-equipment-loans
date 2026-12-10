@@ -551,3 +551,156 @@ a {
 .timeline__step--stopped .timeline__label {
   color: var(--stop);
 }
+
+/* ---------- Staff pages ---------- */
+.page--wide {
+  max-width: 64rem;
+}
+
+.queue {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.queue-card {
+  padding: var(--space-4);
+  background: var(--surface);
+  box-shadow: inset 6px 0 0 var(--tape);
+}
+
+.queue-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.queue-card__title {
+  font-size: 1.5rem;
+}
+
+.queue-card__code {
+  font-family: var(--font-display), sans-serif;
+  letter-spacing: 0.08em;
+  color: var(--gaffer);
+}
+
+.queue-card__facts {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: var(--space-1) var(--space-3);
+  margin: var(--space-3) 0;
+}
+
+.queue-card__facts div {
+  display: contents;
+}
+
+.queue-card__facts dt {
+  color: var(--gaffer);
+}
+
+.queue-card__facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.flags {
+  list-style: none;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.flag {
+  padding: var(--space-2) var(--space-3);
+  border-left: 4px solid var(--gaffer);
+  background: var(--paper);
+  font-size: 0.95rem;
+}
+
+.flag--warn {
+  border-left-color: var(--tape);
+  background: #fdf6dc;
+}
+
+.flag--stop {
+  border-left-color: var(--stop);
+  background: #fbeceb;
+  color: var(--stop);
+  font-weight: 700;
+}
+
+.decision {
+  border-top: 1px solid var(--rule);
+  padding-top: var(--space-3);
+}
+
+.decision__label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: var(--space-1);
+}
+
+.decision__optional {
+  font-weight: 400;
+  color: var(--gaffer);
+}
+
+.decision textarea {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--gaffer);
+  border-radius: 3px;
+  font: inherit;
+}
+
+.decision textarea[aria-invalid="true"] {
+  border-color: var(--stop);
+}
+
+.decision__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.button--stop {
+  background: var(--stop);
+}
+
+.button--stop:hover {
+  background: #7d2820;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  font-size: 0.95rem;
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  border-bottom: 2px solid var(--ink);
+}
+
+@media (max-width: 40rem) {
+  .table {
+    display: block;
+    overflow-x: auto;
+  }
+}

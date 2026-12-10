@@ -1,5 +1,6 @@
 // The request lifecycle as numbered steps (it IS a sequence):
 // Submitted -> Decision -> Picked up -> Returned. Typed props via an interface.
+import { formatTimestamp } from "@/lib/format";
 import type { PublicLoanStatus } from "@/lib/types";
 
 interface StatusTimelineProps {
@@ -7,12 +8,6 @@ interface StatusTimelineProps {
 }
 
 type Step = { label: string; detail: string | null; state: "done" | "current" | "todo" | "stopped" };
-
-/** ISO timestamp -> "Dec 10, 2026, 3:28 p.m." in campus time. */
-export function formatTimestamp(iso: string | null): string | null {
-  if (!iso) return null;
-  return new Date(iso).toLocaleString("en-CA", { timeZone: "America/Toronto", dateStyle: "medium", timeStyle: "short" });
-}
 
 function steps(r: PublicLoanStatus): Step[] {
   const submitted: Step = { label: "Request sent", detail: formatTimestamp(r.createdAt), state: "done" };

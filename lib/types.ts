@@ -85,6 +85,30 @@ export type PublicLoanStatus = Pick<
   | "createdAt" | "decidedAt" | "pickedUpAt" | "returnedAt"
 >;
 
+/** Another request that holds the same item on overlapping dates. */
+export interface OverlappingRequest {
+  trackingCode: string;
+  status: LoanStatus;
+  quantity: number;
+  department: Department;
+  startDate: string;
+  endDate: string;
+}
+
+/** A pending request plus the facts that help the Coordinator decide. Flags inform; they never decide. */
+export interface CoordinatorQueueItem {
+  request: LoanRequest;
+  totalUnits: number;
+  unitsAlreadyOut: number; // approved / picked up, overlapping these dates
+  hasConflict: boolean; // unitsAlreadyOut + request.quantity > totalUnits
+  conflicts: OverlappingRequest[]; // the approved / picked-up requests that overlap
+  competing: OverlappingRequest[]; // other PENDING requests for the same item and dates
+  loanDays: number;
+  isLongLoan: boolean;
+  departmentActiveLoans: number; // the department's approved + picked-up requests right now
+  startHasPassed: boolean;
+}
+
 /** The single-row app settings table. */
 export interface Settings {
   apiEnabled: boolean;

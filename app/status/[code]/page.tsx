@@ -8,7 +8,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import StatusTimeline, { formatTimestamp } from "@/components/StatusTimeline";
+import StatusTimeline from "@/components/StatusTimeline";
+import { formatDay, formatTimestamp } from "@/lib/format";
 import { getPublicStatus, getRecentTrackingCodes } from "@/lib/requests";
 import { normalizeTrackingCode } from "@/lib/tracking";
 import { localToday } from "@/lib/validation";
@@ -33,13 +34,6 @@ const HEADLINE: Record<LoanStatus, string> = {
   picked_up: "Picked up",
   returned: "Returned",
 };
-
-/** YYYY-MM-DD -> "Fri, Dec 11, 2026" (parsed as UTC so it never shifts a day). */
-function formatDay(day: string): string {
-  return new Date(`${day}T12:00:00Z`).toLocaleDateString("en-CA", {
-    timeZone: "UTC", weekday: "short", month: "short", day: "numeric", year: "numeric",
-  });
-}
 
 /** Overdue and "returned late" are worked out from the dates, never stored. */
 function lateness(r: PublicLoanStatus, today: string): string | null {

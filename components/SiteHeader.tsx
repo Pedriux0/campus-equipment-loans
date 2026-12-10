@@ -18,6 +18,9 @@ export default function SiteHeader() {
           <li>
             <Link href="/status">Check a request</Link>
           </li>
+          <li>
+            <Link href="/coordinator">Coordinator</Link>
+          </li>
         </ul>
       </nav>
     </header>
