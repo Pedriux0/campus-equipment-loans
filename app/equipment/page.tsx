@@ -4,6 +4,7 @@
 // background at most once every 60 seconds. Server actions in later milestones
 // also call revalidatePath("/equipment") so changes appear immediately.
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getCatalog } from "@/lib/equipment";
 import EquipmentLabel from "@/components/EquipmentLabel";
 import type { EquipmentAvailability } from "@/lib/types";
@@ -59,6 +60,12 @@ export default function EquipmentPage() {
           </section>
         ))
       )}
+
+      <p>
+        <Link href="/request" className="button">
+          Request equipment
+        </Link>
+      </p>
 
       <p className="page__meta">Availability as of {generatedAt}. This page refreshes at least once a minute.</p>
     </main>

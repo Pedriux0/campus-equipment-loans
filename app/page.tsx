@@ -8,10 +8,11 @@ export default function Home() {
       <p className="page__lede">
         Projectors, microphones, cameras, laptop carts and more, for your class, event or meeting.
       </p>
-      <p>
-        <Link href="/equipment" className="button">
-          See what you can borrow
+      <p className="actions">
+        <Link href="/request" className="button">
+          Request equipment
         </Link>
+        <Link href="/equipment">See what you can borrow</Link>
       </p>
     </main>
   );

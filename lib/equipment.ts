@@ -10,6 +10,14 @@ export function todayLocal(): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
+/** One active (lendable) item, or null. Used by the submit action to re-check the form. */
+export function getActiveEquipment(id: number): { id: number; name: string; totalUnits: number } | null {
+  const row = db
+    .prepare("SELECT id, name, total_units FROM equipment WHERE id = ? AND is_active = 1")
+    .get(id) as { id: number; name: string; total_units: number } | undefined;
+  return row ? { id: row.id, name: row.name, totalUnits: row.total_units } : null;
+}
+
 type EquipmentRow = {
   id: number;
   name: string;

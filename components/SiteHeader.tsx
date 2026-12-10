@@ -12,6 +12,9 @@ export default function SiteHeader() {
           <li>
             <Link href="/equipment">Equipment</Link>
           </li>
+          <li>
+            <Link href="/request">Request equipment</Link>
+          </li>
         </ul>
       </nav>
     </header>

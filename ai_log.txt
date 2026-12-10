@@ -100,3 +100,22 @@ What the AI produced: Linear project P-JP-15 + 15 issues; Obsidian hub +
   SiteHeader, new layout/fonts/globals.css, landing page, skip link
 What I changed, fixed, or verified: Next 16 build output proves the requirement: /equipment = Static, Revalidate 1m
     Accessibility review, 4 fixes: focus ring 1.55:1
+
+📝 AI LOG REQUIRED BEFORE MILESTONE 5
+Add this to ai_log.txt and save:
+
+=== Milestone 4: Request form + submit action ===
+Tool: Claude Code
+What I asked / input given: "lets continue with milestone 4" (CLAUDE.md
+  Milestone 4 spec + the M2 decisions: 30-day max, any valid email,
+  quantity <= units owned)
+What the AI produced: lib/validation.ts (9 checks shared by client and
+  server), components/RequestForm.tsx (client form, typed props),
+  app/actions/requests.ts (submitRequest server action + revalidatePath),
+  lib/requests.ts (insert + secure tracking code), app/request/page.tsx,
+  nav links, form + confirmation styles
+What I changed, fixed, or verified: React 19 resets a form after its action runs, which would wipe the user's
+  input on a server error the 3 browser tests above, whether the error messages make sense
+  to a staff member that the tracking code is easy to read out; look at
+  the new row in data/loans.db , Test rows were deleted from the DB afterwards
+
