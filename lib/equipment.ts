@@ -62,3 +62,20 @@ export function getCatalog(): EquipmentAvailability[] {
     unitsAvailable: Math.max(0, r.total_units - r.units_out),
   }));
 }
+
+/**
+ * Catalog filtered for the search API. Filtering the already-loaded list in
+ * TypeScript keeps the user's text out of SQL entirely.
+ * - q: matches name, category or description (case-insensitive)
+ * - category: exact category name (case-insensitive)
+ */
+export function searchCatalog(q: string | null, category: string | null): EquipmentAvailability[] {
+  const text = q?.trim().toLowerCase() ?? "";
+  const cat = category?.trim().toLowerCase() ?? "";
+  return getCatalog().filter((item) => {
+    const matchesText =
+      text === "" || [item.name, item.category, item.description].some((field) => field.toLowerCase().includes(text));
+    const matchesCategory = cat === "" || item.category.toLowerCase() === cat;
+    return matchesText && matchesCategory;
+  });
+}

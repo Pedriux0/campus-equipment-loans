@@ -20,7 +20,10 @@ export default async function CoordinatorPage() {
 
   return (
     <main id="content" className="page page--wide">
-      <h1 className="page__title">Requests to review</h1>
+      <div className="page__head">
+        <h1 className="page__title">Requests to review</h1>
+        <Link href="/coordinator/settings">Settings (API access)</Link>
+      </div>
       <p className="page__lede">
         Signed in as {staff.displayName}.{" "}
         {queue.length === 0

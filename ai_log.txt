@@ -166,3 +166,11 @@ What I changed, fixed, or verified: Seed changed so a pickup is possible today; 
   he prerendered status page showed "Picked up" then "Returned" without a rebuild
   Bug caught: the late-return check used the UTC date and would mislabel evening returns
 
+📝 AI LOG REQUIRED BEFORE MILESTONE 9
+Add this to ai_log.txt and save:
+
+=== Milestone 8: API + toggle ===
+Tool: Claude Code
+What I asked / input given: "lets continue with milestone 8". Inputs: CLAUDE.md (API + toggle requirement, 503 when disabled, security rules), the bundled Next.js 16.5 docs on route handlers and caching. Same session: asked for a second Figma prompt with the remaining designs (status-page states, depot details, access states, a handoff sheet in plain CSS).
+What the AI produced: lib/settings.ts (getSettings/setApiEnabled), lib/api.ts (503 check + JSON shape), GET /api/equipment and GET /api/equipment/search (force-dynamic, GET only), searchCatalog() in lib/equipment.ts, setApiAccess server action with role check, /coordinator/settings page, link from the Coordinator page, CSS.
+What I changed, fixed, or verified:  Decision: a missing settings row fails closed (API off) , No bugs or redo this milestone.
