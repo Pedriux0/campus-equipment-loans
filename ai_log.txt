@@ -193,3 +193,12 @@ Tool: Claude Code + Figma Make
 What I asked / input given: Asked Claude to review the Figma Make exports (first campus-equipment-depot.zip had only the public pages; the re-export was identical; code.zip had every page and a style sheet), then chose option 1: restyle with plain CSS instead of adding Tailwind. Inputs: the two Figma prompts Claude wrote earlier, code.zip (especially public/depot-handoff.css), CLAUDE.md (redesign needs a plan first, no dangerouslySetInnerHTML).
 What the AI produced: rewritten app/globals.css from the Figma tokens, Space Grotesk via next/font, PageHeading and MainNav components, brand mark in the header, new home page, site-wide not-found and error pages, headings swapped on every page, amber "Approve anyway".
 What I changed, fixed, or verified: Change the style from the figma desings , Rejected from the Figma code: mock data, the client-side fake login, Payload, Google Fonts runtime import, dangerouslySetInnerHTML.
+
+📝 AI LOG REQUIRED (final entry)
+Add this to ai_log.txt and save:
+
+=== Milestone 11: README + final test ===
+Tool: Claude Code
+What I asked / input given: "lets continue with milestone 11". Inputs: CLAUDE.md (requirement checklist, README and zip requirements), the assignment's submission rules (.git and ai_log.txt in the zip).
+What the AI produced: full README (setup, test accounts, walkthrough, seeded codes, rendering-mode table, server actions, API, data model, security notes, known limitations, zip steps), "engines" field in package.json, cleaned .env.example comment; ran a fresh-clone setup + full lifecycle test and a checklist review.
+What I changed, fixed, or verified: Fresh clone + README steps worked; full lifecycle passed through the real UI with JS off , Checklist verified item by item
