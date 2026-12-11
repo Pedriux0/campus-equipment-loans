@@ -44,3 +44,4 @@ Thumbs.db
 
 # Project AI rules are an AI input — commit them (overrides ~/.gitignore_global)
 !CLAUDE.md
+*.zip
