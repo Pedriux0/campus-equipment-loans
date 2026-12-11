@@ -769,18 +769,6 @@ a {
 }
 
 /* ---------- Coordinator settings ---------- */
-.page__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2) var(--space-4);
-}
-
-.breadcrumb {
-  margin: 0 0 var(--space-2);
-}
-
 .setting {
   padding: var(--space-4);
   background: var(--surface);
@@ -815,4 +803,35 @@ a {
   border-color: var(--stop);
   color: var(--stop);
   background: #fbeceb;
+}
+
+/* ---------- Staff sign-in ---------- */
+.form--narrow {
+  max-width: 24rem;
+}
+
+.staff-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  border-bottom: 2px solid var(--ink);
+  font-size: 0.95rem;
+}
+
+.staff-bar__who {
+  margin: 0;
+  margin-right: auto;
+}
+
+.staff-bar nav {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.staff-bar form {
+  margin: 0;
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-// Links are added here as each public page is built.
+// Site header. Deliberately session-free (see StaffBar for the signed-in strip).
 export default function SiteHeader() {
   return (
     <header className="site-header">
@@ -19,10 +19,8 @@ export default function SiteHeader() {
             <Link href="/status">Check a request</Link>
           </li>
           <li>
-            <Link href="/coordinator">Coordinator</Link>
-          </li>
-          <li>
-            <Link href="/depot">Depot</Link>
+            {/* Static link only: the header never reads the session, so public pages stay static. */}
+            <Link href="/login">Staff sign in</Link>
           </li>
         </ul>
       </nav>

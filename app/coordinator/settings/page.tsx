@@ -1,9 +1,9 @@
 // Coordinator settings: switch the read-only equipment API on or off.
 // Rendering: DYNAMIC (force-dynamic). It must show the setting as it is right
-// now, and from Milestone 9 it reads the logged-in user's session.
+// now, and it reads the signed-in user's session.
 import type { Metadata } from "next";
-import Link from "next/link";
 import { setApiAccess } from "@/app/actions/settings";
+import StaffBar from "@/components/StaffBar";
 import { getSettings } from "@/lib/settings";
 import { requireStaff } from "@/lib/staff";
 
@@ -11,14 +11,12 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Settings | Campus AV & Equipment Loans" };
 
 export default async function SettingsPage() {
-  await requireStaff("coordinator"); // Milestone 9: redirects to login if not a Coordinator
+  const staff = await requireStaff("coordinator"); // redirects to /login unless signed in as the Coordinator
   const { apiEnabled } = getSettings();
 
   return (
     <main id="content" className="page">
-      <p className="breadcrumb">
-        <Link href="/coordinator">← Requests to review</Link>
-      </p>
+      <StaffBar staff={staff} />
       <h1 className="page__title">Settings</h1>
 
       <section className="setting" aria-labelledby="api-title">

@@ -174,3 +174,13 @@ Tool: Claude Code
 What I asked / input given: "lets continue with milestone 8". Inputs: CLAUDE.md (API + toggle requirement, 503 when disabled, security rules), the bundled Next.js 16.5 docs on route handlers and caching. Same session: asked for a second Figma prompt with the remaining designs (status-page states, depot details, access states, a handoff sheet in plain CSS).
 What the AI produced: lib/settings.ts (getSettings/setApiEnabled), lib/api.ts (503 check + JSON shape), GET /api/equipment and GET /api/equipment/search (force-dynamic, GET only), searchCatalog() in lib/equipment.ts, setApiAccess server action with role check, /coordinator/settings page, link from the Coordinator page, CSS.
 What I changed, fixed, or verified:  Decision: a missing settings row fails closed (API off) , No bugs or redo this milestone.
+
+📝 AI LOG REQUIRED BEFORE MILESTONE 10
+Add this to ai_log.txt and save:
+
+=== Milestone 9: Authentication ===
+Tool: Claude Code
+What I asked / input given: "lets continue with milestone 9". Inputs: CLAUDE.md (Auth.js Credentials + role in session via jwt/session callbacks, "every server action re-checks the role", generic login error, bcrypt, secrets only in .env.local).
+What the AI produced: auth.ts (Auth.js v5 config, Credentials provider, jwt + session callbacks, typed session), app/api/auth/[...nextauth]/route.ts, lib/users.ts (bcrypt check with dummy hash for unknown users), lib/staff.ts (real requireStaff + currentStaff), app/actions/auth.ts (login/logout, open-redirect guard), /login page, LoginForm and StaffBar components, staff bar on all staff pages, header link changed to "Staff sign in", random AUTH_SECRET in .env.local, next-auth pinned in package.json.
+What I changed, fixed, or verified:  Test-side redo: Auth.js redirects use absolute URLs, Every check in the no-JS production test passed,
+  Known limitation: no login rate limiting

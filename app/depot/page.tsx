@@ -1,9 +1,10 @@
 // Depot area: hand out approved equipment and take it back in.
-// Rendering: DYNAMIC (force-dynamic). It's a live work list, and from
-// Milestone 9 it reads the logged-in user's session on every request.
+// Rendering: DYNAMIC (force-dynamic). It's a live work list, and it reads
+// the signed-in user's session on every request.
 import type { Metadata } from "next";
 import Link from "next/link";
 import DepotCard from "@/components/DepotCard";
+import StaffBar from "@/components/StaffBar";
 import { campusDayOf, formatDay, formatTimestamp } from "@/lib/format";
 import { getDepotLists, getRecentReturns } from "@/lib/requests";
 import { requireStaff } from "@/lib/staff";
@@ -13,7 +14,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Depot | Campus AV & Equipment Loans" };
 
 export default async function DepotPage() {
-  const staff = await requireStaff("depot"); // Milestone 9: redirects to login if not Depot Staff
+  const staff = await requireStaff("depot"); // redirects to /login unless signed in as Depot Staff
   const today = localToday();
   const { readyForPickup, outOnLoan } = getDepotLists(today);
   const recent = getRecentReturns(8);
@@ -22,9 +23,10 @@ export default async function DepotPage() {
 
   return (
     <main id="content" className="page page--wide">
+      <StaffBar staff={staff} />
       <h1 className="page__title">Pickups and returns</h1>
       <p className="page__lede">
-        Signed in as {staff.displayName}. {dueToday} ready to hand out today, {outOnLoan.length} out on loan
+        {dueToday} ready to hand out today, {outOnLoan.length} out on loan
         {overdue > 0 ? `, ${overdue} overdue` : ""}. Approving and denying stays with the Coordinator.
       </p>
 
