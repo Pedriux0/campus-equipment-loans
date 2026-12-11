@@ -1,6 +1,3 @@
-📝 AI LOG REQUIRED BEFORE MILESTONE 1
-Add this to ai_log.txt and save:
-
 === Milestone 0: Planning and AI rules setup ===
 Tool: Claude Code
 What I asked / input given: "we are gonna use the same hooks and rules for ai
@@ -12,9 +9,6 @@ What the AI produced: .claude/hooks/ai-log-gate.cjs, .claude/settings.json,
 What I changed, fixed, or verified: During the first setup for the project
     I have decided to use the same harness and hooks of the proejct 1 with the same methodology 
     of working spaces refactoring the necessities of the project 2 from the project 1
-
-📝 AI LOG REQUIRED BEFORE MILESTONE 2
-Add this to ai_log.txt and save:
 
 === Milestone 1: Scaffold ===
 Tool: Claude Code
@@ -29,8 +23,6 @@ What I changed, fixed, or verified: the 1 Scaffold of the project will be the in
   tech stack of next and generating the first files checking the .env and creating the hooks
   also implementing the npm commands such as build, dev adn lint 
 
-📝 AI LOG REQUIRED BEFORE MILESTONE 3
-Add this to ai_log.txt and save:
 
 === Milestone 2: Interpret source docs + database ===
 Tool: Claude Code
@@ -49,41 +41,6 @@ What the AI produced: written reading of both documents (quoted columns and
 What I changed, fixed, or verified: The sheet's Status column mixed the decision where the item physically is
   and lateness and contradicted the Picked Up?/Returned? columns to one status with 5 values overdue/late worked out from the dates
 
-📝 AI LOG REQUIRED BEFORE MILESTONE 4
-Add this to ai_log.txt and save:
-
-=== Milestone 3: Public equipment catalog ===
-Tool: Claude Code
-What I asked / input given: "lets continue, lets use linear for tracking
-  progress and creating this project in a private and obsidian including
-  following the rules of the others inside the vault include icons and
-  colors". Answered: move the hub to 01-Projects + add it to the Canvas map;
-  use the installed skills (frontend-design, accessibility-review) instead of
-  the missing design-taste-frontend/impeccable/break-ui/Playwright.
-  Input files: CLAUDE.md, the vault's CLAUDE.md
-What the AI produced: Linear project P-JP-15 + 15 issues; Obsidian hub +
-  Canvas node; app/equipment/page.tsx (ISR, revalidate 60), lib/equipment.ts
-  (availability query), components UnitPips + EquipmentLabel (typed props) +
-  SiteHeader, new layout/fonts/globals.css, landing page, skip link
-What I changed, fixed, or verified: <JUAN WRITES THIS — suggested things to
-  check: run npm run build and find "/equipment ... 1m" in the output; open
-  /equipment and compare the squares with the seed data; tab through the page
-  and look at the focus ring; paste the CSS lines into vault-style.css>
-
-Facts to help you write it:
-- Next 16 build output proves the requirement: /equipment = Static, Revalidate 1m
-- ISR test: changed a booking -> old page served -> regenerated ~36 s later
-- My first ISR test was wrong: the grep matched the tripod's "1 of 2" instead
-  of the laptop cart's, so it passed instantly -> rewritten with a parser
-- Accessibility review, 4 fixes: focus ring 1.55:1 -> two-tone ring;
-  ids with spaces ("Projection & Display") broke aria-labelledby -> slugs;
-  pips read twice -> aria-hidden; no skip link -> added
-- The design skills in CLAUDE.md aren't installed on this Mac -> used
-  frontend-design + accessibility-review instead (your choice)
-- The vault rules stopped me from editing .obsidian/ -> you paste the CSS
-
-📝 AI LOG REQUIRED BEFORE MILESTONE 4
-Add this to ai_log.txt and save:
 
 === Milestone 3: Public equipment catalog ===
 Tool: Claude Code
@@ -101,8 +58,6 @@ What the AI produced: Linear project P-JP-15 + 15 issues; Obsidian hub +
 What I changed, fixed, or verified: Next 16 build output proves the requirement: /equipment = Static, Revalidate 1m
     Accessibility review, 4 fixes: focus ring 1.55:1
 
-📝 AI LOG REQUIRED BEFORE MILESTONE 5
-Add this to ai_log.txt and save:
 
 === Milestone 4: Request form + submit action ===
 Tool: Claude Code
@@ -118,9 +73,6 @@ What I changed, fixed, or verified: React 19 resets a form after its action runs
   input on a server error the 3 browser tests above, whether the error messages make sense
   to a staff member that the tracking code is easy to read out; look at
   the new row in data/loans.db , Test rows were deleted from the DB afterwards
-
-📝 AI LOG REQUIRED BEFORE MILESTONE 6
-Add this to ai_log.txt and save:
 
 === Milestone 5: Public status lookup ===
 Tool: Claude Code
@@ -138,9 +90,6 @@ What I changed, fixed, or verified: look up a code in lowercase; open LN-J4ZC6P 
   reason send a new request and open its status link confirm no name/email appears on the page
   SSG via generateStaticParams, 12 codes prerendered
 
-📝 AI LOG REQUIRED BEFORE MILESTONE 7
-Add this to ai_log.txt and save:
-
 === Milestone 6: Coordinator area ===
 Tool: Claude Code
 What I asked / input given: "done lets continue with milestone 6" (CLAUDE.md
@@ -155,8 +104,6 @@ What the AI produced: app/coordinator/page.tsx (dynamic queue + recent
 What I changed, fixed, or verified:  Design decision: flags only inform; the buttons are the only way a status
   changes; "Approve anyway" when there's a conflict
 
-📝 AI LOG REQUIRED BEFORE MILESTONE 8
-Add this to ai_log.txt and save:
 
 === Milestone 7: Depot area ===
 Tool: Claude Code
@@ -166,8 +113,6 @@ What I changed, fixed, or verified: Seed changed so a pickup is possible today; 
   he prerendered status page showed "Picked up" then "Returned" without a rebuild
   Bug caught: the late-return check used the UTC date and would mislabel evening returns
 
-📝 AI LOG REQUIRED BEFORE MILESTONE 9
-Add this to ai_log.txt and save:
 
 === Milestone 8: API + toggle ===
 Tool: Claude Code
@@ -175,8 +120,6 @@ What I asked / input given: "lets continue with milestone 8". Inputs: CLAUDE.md 
 What the AI produced: lib/settings.ts (getSettings/setApiEnabled), lib/api.ts (503 check + JSON shape), GET /api/equipment and GET /api/equipment/search (force-dynamic, GET only), searchCatalog() in lib/equipment.ts, setApiAccess server action with role check, /coordinator/settings page, link from the Coordinator page, CSS.
 What I changed, fixed, or verified:  Decision: a missing settings row fails closed (API off) , No bugs or redo this milestone.
 
-📝 AI LOG REQUIRED BEFORE MILESTONE 10
-Add this to ai_log.txt and save:
 
 === Milestone 9: Authentication ===
 Tool: Claude Code
@@ -185,17 +128,13 @@ What the AI produced: auth.ts (Auth.js v5 config, Credentials provider, jwt + se
 What I changed, fixed, or verified:  Test-side redo: Auth.js redirects use absolute URLs, Every check in the no-JS production test passed,
   Known limitation: no login rate limiting
 
-  📝 AI LOG REQUIRED BEFORE MILESTONE 11
-Add this to ai_log.txt and save:
 
 === Milestone 10: Extras: Figma redesign ===
 Tool: Claude Code + Figma Make
 What I asked / input given: Asked Claude to review the Figma Make exports (first campus-equipment-depot.zip had only the public pages; the re-export was identical; code.zip had every page and a style sheet), then chose option 1: restyle with plain CSS instead of adding Tailwind. Inputs: the two Figma prompts Claude wrote earlier, code.zip (especially public/depot-handoff.css), CLAUDE.md (redesign needs a plan first, no dangerouslySetInnerHTML).
 What the AI produced: rewritten app/globals.css from the Figma tokens, Space Grotesk via next/font, PageHeading and MainNav components, brand mark in the header, new home page, site-wide not-found and error pages, headings swapped on every page, amber "Approve anyway".
-What I changed, fixed, or verified: Change the style from the figma desings , Rejected from the Figma code: mock data, the client-side fake login, Payload, Google Fonts runtime import, dangerouslySetInnerHTML.
+What I changed, fixed, or verified: Change the style f2rom the figma desings , Rejected from the Figma code: mock data, the client-side fake login, Payload, Google Fonts runtime import, dangerouslySetInnerHTML.
 
-📝 AI LOG REQUIRED (final entry)
-Add this to ai_log.txt and save:
 
 === Milestone 11: README + final test ===
 Tool: Claude Code

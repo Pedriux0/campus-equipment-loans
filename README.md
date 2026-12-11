@@ -195,17 +195,20 @@ ai_log.txt          log of AI assistance, one entry per milestone
 
 Visual design: generated with Figma Make, then rewritten as plain CSS in `app/globals.css`.
 
-## Submitting (zip)
+## Submitting
 
-From the folder **above** the project:
+The assignment asks for **`implementation.zip`** (source code, with `.git` and `ai_log.txt`),
+plus the video as a separate upload (`video.mp4`, or `video.txt` with an unlisted YouTube link).
+
+From the folder **above** the project, after everything is committed:
 
 ```bash
 cd Project_2
-rm -rf node_modules .next data            # these are rebuilt by npm install / build / setup-db
+rm -rf node_modules .next data            # rebuilt by npm install / build / setup-db
 cd ..
-zip -r Project_2.zip Project_2 -x "Project_2/.env.local" "Project_2/*.zip"
+zip -r implementation.zip Project_2 -x "Project_2/.env.local" "Project_2/*.zip"
 ```
 
 The zip must **include `.git`** (commit history) and `ai_log.txt`, and **must not include** `.env.local`.
-Check with `unzip -l Project_2.zip | grep -E "\.git/HEAD|ai_log|env"`. You should see `.git/HEAD`,
+Check with `unzip -l implementation.zip | grep -E "\.git/HEAD|ai_log|env"`. You should see `.git/HEAD`,
 `ai_log.txt` and `.env.example`, and no `.env.local`.
