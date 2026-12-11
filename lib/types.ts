@@ -109,6 +109,17 @@ export interface CoordinatorQueueItem {
   startHasPassed: boolean;
 }
 
+/**
+ * A request on the Depot's lists. Lateness is DERIVED from the dates each
+ * time the page loads, never stored (the spreadsheet's "Returned late" status
+ * went stale because someone had to type it).
+ */
+export interface DepotItem {
+  request: LoanRequest;
+  canPickUpToday: boolean; // approved and the pickup date has arrived
+  daysLate: number; // pickup list: days past the pickup date; out list: days past the return date (0 = on time)
+}
+
 /** The single-row app settings table. */
 export interface Settings {
   apiEnabled: boolean;

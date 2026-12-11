@@ -21,6 +21,9 @@ export default function SiteHeader() {
           <li>
             <Link href="/coordinator">Coordinator</Link>
           </li>
+          <li>
+            <Link href="/depot">Depot</Link>
+          </li>
         </ul>
       </nav>
     </header>

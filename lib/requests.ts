@@ -6,7 +6,7 @@ import { CODE_ALPHABET } from "@/lib/tracking";
 import { daysBetween } from "@/lib/validation";
 import { LOAN_RULES } from "@/lib/types";
 import type {
-  CoordinatorQueueItem, Department, LoanRequest, LoanStatus, NewLoanRequest, OverlappingRequest, PublicLoanStatus,
+  CoordinatorQueueItem, DepotItem, Department, LoanRequest, LoanStatus, NewLoanRequest, OverlappingRequest, PublicLoanStatus,
 } from "@/lib/types";
 
 /**
@@ -184,4 +184,71 @@ export function decideRequest(id: number, decision: "approved" | "denied", note:
     .run(decision, note, username, id);
   if (result.changes !== 1) return null;
   return (db.prepare("SELECT tracking_code FROM loan_requests WHERE id = ?").get(id) as { tracking_code: string }).tracking_code;
+}
+
+// ---------- Depot ----------
+
+/**
+ * The Depot's two work lists, with lateness worked out from today's date:
+ * - readyForPickup: approved requests, soonest pickup first
+ * - outOnLoan: picked-up requests, soonest (or most overdue) return first
+ */
+export function getDepotLists(today: string): { readyForPickup: DepotItem[]; outOnLoan: DepotItem[] } {
+  const byStatus = (status: LoanStatus, orderBy: string) =>
+    (db.prepare(`${SELECT_REQUEST} WHERE r.status = ? ORDER BY ${orderBy}`).all(status) as RequestRow[]).map(toLoanRequest);
+
+  const readyForPickup = byStatus("approved", "r.start_date, r.id").map((request) => ({
+    request,
+    canPickUpToday: request.startDate <= today,
+    daysLate: Math.max(0, daysBetween(request.startDate, today)),
+  }));
+  const outOnLoan = byStatus("picked_up", "r.end_date, r.id").map((request) => ({
+    request,
+    canPickUpToday: false,
+    daysLate: Math.max(0, daysBetween(request.endDate, today)),
+  }));
+  return { readyForPickup, outOnLoan };
+}
+
+/** The most recent returns, newest first. */
+export function getRecentReturns(limit: number): LoanRequest[] {
+  return (db.prepare(`${SELECT_REQUEST} WHERE r.status = 'returned' ORDER BY r.returned_at DESC LIMIT ?`).all(limit) as RequestRow[])
+    .map(toLoanRequest);
+}
+
+/** Looks up one request (used by the Depot actions to give a precise error). */
+export function getRequestById(id: number): LoanRequest | null {
+  const row = db.prepare(`${SELECT_REQUEST} WHERE r.id = ?`).get(id) as RequestRow | undefined;
+  return row ? toLoanRequest(row) : null;
+}
+
+/**
+ * approved -> picked_up. The WHERE clause is the real guard: the row only
+ * changes if it is STILL approved, so a double click, a stale tab or a forged
+ * POST can't skip or repeat a step. Returns true if the row changed.
+ * An optional note is added to the internal depot_note (never shown publicly).
+ */
+export function markRequestPickedUp(id: number, username: string, note: string | null): boolean {
+  const result = db
+    .prepare(
+      `UPDATE loan_requests
+          SET status = 'picked_up', picked_up_by = ?, picked_up_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now'),
+              depot_note = CASE WHEN ? IS NULL THEN depot_note ELSE COALESCE(depot_note || char(10), '') || ? END
+        WHERE id = ? AND status = 'approved'`
+    )
+    .run(username, note, note ? `Pickup: ${note}` : null, id);
+  return result.changes === 1;
+}
+
+/** picked_up -> returned. Same guard: only a picked-up request can be returned. */
+export function markRequestReturned(id: number, username: string, note: string | null): boolean {
+  const result = db
+    .prepare(
+      `UPDATE loan_requests
+          SET status = 'returned', returned_by = ?, returned_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now'),
+              depot_note = CASE WHEN ? IS NULL THEN depot_note ELSE COALESCE(depot_note || char(10), '') || ? END
+        WHERE id = ? AND status = 'picked_up'`
+    )
+    .run(username, note, note ? `Return: ${note}` : null, id);
+  return result.changes === 1;
 }

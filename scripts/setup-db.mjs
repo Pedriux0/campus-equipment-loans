@@ -162,9 +162,9 @@ const requests = [
   // Pending LONG loan (14 days > 7-day soft limit): flagged, Coordinator decides.
   { code: "LN-S8HQ5N", name: "Sofia Lindqvist", email: "sofia.lindqvist@mohawkcollege.ca", dept: "Nursing", item: "Tripod + DSLR Camera Kit", qty: 1,
     purpose: "Recording skills demo for accreditation", start: day(2), end: day(16), status: "pending", created: ts(-2) },
-  // Approved, waiting for Depot pickup.
+  // Approved, starts TODAY: the Depot can hand it out right away.
   { code: "LN-R2KC7T", name: "Ravi Patel", email: "ravi.patel@mohawkcollege.ca", dept: "Engineering Technology", item: "Laptop Cart", qty: 1,
-    purpose: "New hire onboarding week 2", start: day(1), end: day(5), status: "approved", created: ts(-5), decidedAt: ts(-4),
+    purpose: "New hire onboarding week 2", start: day(0), end: day(5), status: "approved", created: ts(-5), decidedAt: ts(-4),
     decisionNote: "Approved. Please return the cart fully charged." },
   // Picked up, not due yet.
   { code: "LN-M9FS3H", name: "Marcus Chen", email: "marcus.chen@mohawkcollege.ca", dept: "Media Studies", item: "Tripod + DSLR Camera Kit", qty: 1,

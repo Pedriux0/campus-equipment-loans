@@ -12,3 +12,8 @@ export function formatTimestamp(iso: string | null): string | null {
   if (!iso) return null;
   return new Date(iso).toLocaleString("en-CA", { timeZone: "America/Toronto", dateStyle: "medium", timeStyle: "short" });
 }
+
+/** ISO timestamp -> the campus calendar day "YYYY-MM-DD" (en-CA formats dates as YYYY-MM-DD). */
+export function campusDayOf(iso: string): string {
+  return new Date(iso).toLocaleDateString("en-CA", { timeZone: "America/Toronto" });
+}

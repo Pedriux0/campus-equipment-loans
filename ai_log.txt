@@ -154,3 +154,15 @@ What the AI produced: app/coordinator/page.tsx (dynamic queue + recent
   (requireStaff placeholder until M9), lib/format.ts, staff styles
 What I changed, fixed, or verified:  Design decision: flags only inform; the buttons are the only way a status
   changes; "Approve anyway" when there's a conflict
+
+📝 AI LOG REQUIRED BEFORE MILESTONE 8
+Add this to ai_log.txt and save:
+
+=== Milestone 7: Depot area ===
+Tool: Claude Code
+What I asked / input given: "lets continue" (start Milestone 7). Inputs: CLAUDE.md (milestone plan, security rules), the procedure doc (Step 3 Pickup / Step 4 Return, Depot staff "Do not make approval decisions"), the spreadsheet ("Picked Up?" / "Returned?" columns and "returned late" notes). Same session: asked for a review of the Figma Make export and a prompt for Figma to design the missing pages.
+What the AI produced: /depot page (dynamic), markPickedUp / markReturned server actions with role check + validation + revalidatePath, DepotCard and DepotActionForm components (typed props), Depot queries and guarded UPDATEs in lib/requests.ts, DepotItem type, campusDayOf() helper, Depot CSS, header link, seed change (LN-R2KC7T starts today).
+What I changed, fixed, or verified: Seed changed so a pickup is possible today; the database was reset
+  he prerendered status page showed "Picked up" then "Returned" without a rebuild
+  Bug caught: the late-return check used the UTC date and would mislabel evening returns
+

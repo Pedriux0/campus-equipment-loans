@@ -704,3 +704,66 @@ a {
     overflow-x: auto;
   }
 }
+
+/* ---------- Depot ---------- */
+.queue-card--overdue {
+  box-shadow: inset 6px 0 0 var(--stop);
+}
+
+.depot-note {
+  white-space: pre-line; /* one note per line (pickup, then return) */
+}
+
+.depot-action {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: var(--space-1) var(--space-2);
+  border-top: 1px solid var(--rule);
+  padding-top: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.depot-action__label {
+  grid-column: 1 / -1;
+  font-weight: 700;
+}
+
+.depot-action input {
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--gaffer);
+  border-radius: 3px;
+  font: inherit;
+}
+
+.depot-action input[aria-invalid="true"] {
+  border-color: var(--stop);
+}
+
+.depot-action .button:disabled {
+  background: var(--rule);
+  color: var(--gaffer);
+  cursor: not-allowed;
+}
+
+.depot-action__hint,
+.depot-action .field__error {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.depot-action__hint {
+  color: var(--gaffer);
+  font-size: 0.9rem;
+}
+
+.late-tag {
+  color: var(--stop);
+}
+
+@media (max-width: 30rem) {
+  .depot-action {
+    grid-template-columns: 1fr;
+  }
+}
