@@ -14,6 +14,7 @@ import { getPublicStatus, getRecentTrackingCodes } from "@/lib/requests";
 import { normalizeTrackingCode } from "@/lib/tracking";
 import { localToday } from "@/lib/validation";
 import type { LoanStatus, PublicLoanStatus } from "@/lib/types";
+import PageHeading from "@/components/PageHeading";
 
 export const revalidate = 60;
 export const dynamicParams = true;
@@ -60,8 +61,9 @@ export default async function StatusPage(props: PageProps<"/status/[code]">) {
 
   return (
     <main id="content" className="page">
-      <p className="status__code">{request.trackingCode}</p>
-      <h1 className="page__title">{HEADLINE[request.status]}</h1>
+      <PageHeading eyebrow="LOAN TRACKING / STATUS" title={HEADLINE[request.status]}>
+        <p className="status__code">{request.trackingCode}</p>
+      </PageHeading>
 
       <dl className="facts">
         <div>

@@ -9,6 +9,7 @@ import { formatTimestamp } from "@/lib/format";
 import { getCoordinatorQueue, getRecentDecisions } from "@/lib/requests";
 import { requireStaff } from "@/lib/staff";
 import { localToday } from "@/lib/validation";
+import PageHeading from "@/components/PageHeading";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Coordinator | Campus AV & Equipment Loans" };
@@ -22,12 +23,15 @@ export default async function CoordinatorPage() {
   return (
     <main id="content" className="page page--wide">
       <StaffBar staff={staff} />
-      <h1 className="page__title">Requests to review</h1>
-      <p className="page__lede">
-        {queue.length === 0
-          ? "Nothing is waiting for a decision."
-          : `${queue.length} waiting for a decision${conflicts ? `, ${conflicts} with a scheduling conflict` : ""}. The flags are there to help; the decision is yours.`}
-      </p>
+      <PageHeading
+        eyebrow="COORDINATOR / 01"
+        title="Requests to review"
+        lede={
+          queue.length === 0
+            ? "Nothing is waiting for a decision."
+            : `${queue.length} waiting for a decision${conflicts ? `, ${conflicts} with a scheduling conflict` : ""}. The flags are there to help; the decision is yours.`
+        }
+      />
 
       {queue.length === 0 ? (
         <p className="empty">New requests appear here as soon as they&apos;re sent.</p>

@@ -8,6 +8,7 @@ import Link from "next/link";
 import { getCatalog } from "@/lib/equipment";
 import EquipmentLabel from "@/components/EquipmentLabel";
 import type { EquipmentAvailability } from "@/lib/types";
+import PageHeading from "@/components/PageHeading";
 
 export const revalidate = 60;
 
@@ -38,11 +39,11 @@ export default function EquipmentPage() {
 
   return (
     <main id="content" className="page">
-      <h1 className="page__title">Equipment you can borrow</h1>
-      <p className="page__lede">
-        Everything the campus depot lends to staff and faculty. Each square is one unit: filled squares are in the
-        depot today, hollow ones are out on loan.
-      </p>
+      <PageHeading
+        eyebrow="EQUIPMENT DEPOT / CATALOG"
+        title="Equipment you can borrow"
+        lede="Everything the campus depot lends to staff and faculty. Each square is one unit: filled squares are in the depot today, hollow ones are out on loan."
+      />
 
       {groups.length === 0 ? (
         <p className="empty">No equipment is available to borrow right now. Check back later.</p>

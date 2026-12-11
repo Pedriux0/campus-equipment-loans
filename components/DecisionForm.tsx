@@ -35,7 +35,13 @@ export default function DecisionForm({ requestId, trackingCode, hasConflict }: D
         </p>
       )}
       <div className="decision__buttons">
-        <button type="submit" name="decision" value="approve" className="button" disabled={pending}>
+        <button
+          type="submit"
+          name="decision"
+          value="approve"
+          className={hasConflict ? "button button--warn" : "button"}
+          disabled={pending}
+        >
           {hasConflict ? "Approve anyway" : "Approve"}
         </button>
         <button type="submit" name="decision" value="deny" className="button button--stop" disabled={pending}>

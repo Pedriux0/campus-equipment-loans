@@ -9,6 +9,7 @@ import { campusDayOf, formatDay, formatTimestamp } from "@/lib/format";
 import { getDepotLists, getRecentReturns } from "@/lib/requests";
 import { requireStaff } from "@/lib/staff";
 import { localToday } from "@/lib/validation";
+import PageHeading from "@/components/PageHeading";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Depot | Campus AV & Equipment Loans" };
@@ -24,11 +25,11 @@ export default async function DepotPage() {
   return (
     <main id="content" className="page page--wide">
       <StaffBar staff={staff} />
-      <h1 className="page__title">Pickups and returns</h1>
-      <p className="page__lede">
-        {dueToday} ready to hand out today, {outOnLoan.length} out on loan
-        {overdue > 0 ? `, ${overdue} overdue` : ""}. Approving and denying stays with the Coordinator.
-      </p>
+      <PageHeading
+        eyebrow="DEPOT STAFF / 01"
+        title="Pickups and returns"
+        lede={`${dueToday} ready to hand out today, ${outOnLoan.length} out on loan${overdue > 0 ? `, ${overdue} overdue` : ""}. Approving and denying stays with the Coordinator.`}
+      />
 
       <h2 className="section-title" id="pickup">
         Ready for pickup ({readyForPickup.length})

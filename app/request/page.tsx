@@ -5,6 +5,7 @@
 import type { Metadata } from "next";
 import { getCatalog } from "@/lib/equipment";
 import RequestForm from "@/components/RequestForm";
+import PageHeading from "@/components/PageHeading";
 
 export const revalidate = 60;
 
@@ -16,11 +17,11 @@ export default function RequestPage() {
 
   return (
     <main id="content" className="page">
-      <h1 className="page__title">Request equipment</h1>
-      <p className="page__lede">
-        Tell the Equipment Coordinator what you need and when. You&apos;ll get a tracking code to check whether
-        it&apos;s approved. No account needed.
-      </p>
+      <PageHeading
+        eyebrow="EQUIPMENT DEPOT / REQUEST FORM"
+        title="Request equipment"
+        lede="Tell the Equipment Coordinator what you need and when. You'll get a tracking code to check whether it's approved. No account needed."
+      />
       <RequestForm equipment={equipment} />
     </main>
   );

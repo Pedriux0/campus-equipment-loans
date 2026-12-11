@@ -7,6 +7,7 @@ import LoginForm from "@/components/LoginForm";
 import StaffBar from "@/components/StaffBar";
 import { currentStaff, HOME_FOR } from "@/lib/staff";
 import type { Role } from "@/lib/types";
+import PageHeading from "@/components/PageHeading";
 
 export const metadata: Metadata = { title: "Staff sign in | Campus AV & Equipment Loans" };
 
@@ -27,7 +28,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
     return (
       <main id="content" className="page">
         <StaffBar staff={staff} />
-        <h1 className="page__title">Not your area</h1>
+        <PageHeading eyebrow="EQUIPMENT DEPOT / STAFF ACCESS" title="Not your area" />
         <p className="notice notice--stop" role="alert">
           That page is only for {AREA[denied]}. You can&apos;t open it or use its actions with your account.
         </p>
@@ -42,7 +43,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
 
   return (
     <main id="content" className="page">
-      <h1 className="page__title">Staff sign in</h1>
+      <PageHeading eyebrow="EQUIPMENT DEPOT / STAFF ACCESS" title="Staff sign in" />
       {params.signedOut === "1" && (
         <p className="notice" role="status">
           You&apos;re signed out.

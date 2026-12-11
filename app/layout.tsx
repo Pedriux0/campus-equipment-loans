@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { Atkinson_Hyperlegible, Barlow_Condensed } from "next/font/google";
+import { Space_Grotesk } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import "./globals.css";
 
-// next/font downloads these at build time and serves them from this site,
-// so visitors' browsers never contact Google.
-const body = Atkinson_Hyperlegible({ variable: "--font-body", subsets: ["latin"], weight: ["400", "700"] });
-const display = Barlow_Condensed({ variable: "--font-display", subsets: ["latin"], weight: ["500", "700"] });
+// next/font downloads the font at build time and serves it from this site,
+// so visitors' browsers never contact Google. (Figma design font: Space Grotesk.)
+const sans = Space_Grotesk({ variable: "--font-sans", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
 
 export const metadata: Metadata = {
   title: "Campus AV & Equipment Loans",
@@ -15,13 +14,18 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${body.variable} ${display.variable}`}>
+    <html lang="en" className={sans.variable}>
       <body>
         <a href="#content" className="skip-link">
           Skip to content
         </a>
-        <SiteHeader />
-        {children}
+        <div className="site-shell">
+          <SiteHeader />
+          {children}
+          <footer className="site-footer">
+            <p>Campus Services · Equipment Loans</p>
+          </footer>
+        </div>
       </body>
     </html>
   );

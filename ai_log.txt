@@ -184,3 +184,12 @@ What I asked / input given: "lets continue with milestone 9". Inputs: CLAUDE.md 
 What the AI produced: auth.ts (Auth.js v5 config, Credentials provider, jwt + session callbacks, typed session), app/api/auth/[...nextauth]/route.ts, lib/users.ts (bcrypt check with dummy hash for unknown users), lib/staff.ts (real requireStaff + currentStaff), app/actions/auth.ts (login/logout, open-redirect guard), /login page, LoginForm and StaffBar components, staff bar on all staff pages, header link changed to "Staff sign in", random AUTH_SECRET in .env.local, next-auth pinned in package.json.
 What I changed, fixed, or verified:  Test-side redo: Auth.js redirects use absolute URLs, Every check in the no-JS production test passed,
   Known limitation: no login rate limiting
+
+  📝 AI LOG REQUIRED BEFORE MILESTONE 11
+Add this to ai_log.txt and save:
+
+=== Milestone 10: Extras: Figma redesign ===
+Tool: Claude Code + Figma Make
+What I asked / input given: Asked Claude to review the Figma Make exports (first campus-equipment-depot.zip had only the public pages; the re-export was identical; code.zip had every page and a style sheet), then chose option 1: restyle with plain CSS instead of adding Tailwind. Inputs: the two Figma prompts Claude wrote earlier, code.zip (especially public/depot-handoff.css), CLAUDE.md (redesign needs a plan first, no dangerouslySetInnerHTML).
+What the AI produced: rewritten app/globals.css from the Figma tokens, Space Grotesk via next/font, PageHeading and MainNav components, brand mark in the header, new home page, site-wide not-found and error pages, headings swapped on every page, amber "Approve anyway".
+What I changed, fixed, or verified: Change the style from the figma desings , Rejected from the Figma code: mock data, the client-side fake login, Payload, Google Fonts runtime import, dangerouslySetInnerHTML.

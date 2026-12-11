@@ -6,6 +6,7 @@ import { setApiAccess } from "@/app/actions/settings";
 import StaffBar from "@/components/StaffBar";
 import { getSettings } from "@/lib/settings";
 import { requireStaff } from "@/lib/staff";
+import PageHeading from "@/components/PageHeading";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Settings | Campus AV & Equipment Loans" };
@@ -17,7 +18,7 @@ export default async function SettingsPage() {
   return (
     <main id="content" className="page">
       <StaffBar staff={staff} />
-      <h1 className="page__title">Settings</h1>
+      <PageHeading eyebrow="COORDINATOR / 02" title="Settings" />
 
       <section className="setting" aria-labelledby="api-title">
         <h2 id="api-title" className="setting__title">
